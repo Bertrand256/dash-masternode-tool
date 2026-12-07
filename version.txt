@@ -1,1 +1,1 @@
-version_str = '0.9.42'
+version_str = '0.9.43-rc1'

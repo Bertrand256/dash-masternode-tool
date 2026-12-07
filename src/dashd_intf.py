@@ -577,13 +577,24 @@ class Masternode(AttrsProtected):
         else:
             raise Exception('Invalid masternode ident string: ' + mn_ident)
 
+        addresses = mn_json.get('addresses') or {}
+        core_p2p = addresses.get('core_p2p')
+
+        def platform_port(address_key: str, legacy_key: str) -> int:
+            endpoints = addresses.get(address_key)
+            if endpoints:
+                _, separator, port = endpoints[0].rpartition(':')
+                if separator and port.isascii() and port.isdecimal():
+                    return int(port)
+            return mn_json.get(legacy_key, 0)
+
         self.ident = mn_ident
         self.type = mn_json.get('type')
         self.status = mn_json.get('status')
         self.payout_address = mn_json.get('payee')
         self.lastpaidtime = mn_json.get('lastpaidtime', 0)
         self.lastpaidblock = mn_json.get('lastpaidblock')
-        self.ip_port = mn_json.get('address')
+        self.ip_port = core_p2p[0] if core_p2p else mn_json.get('address')
         self.protx_hash = mn_json.get('proTxHash')
         self.collateral_hash = coll_hash
         self.collateral_index = coll_index
@@ -592,8 +603,8 @@ class Masternode(AttrsProtected):
         self.voting_address = mn_json.get('votingaddress')
         self.pubkey_operator = mn_json.get('pubkeyoperator')
         self.platform_node_id = mn_json.get('platformNodeID')
-        self.platform_p2p_port = mn_json.get('platformP2PPort', 0)
-        self.platform_http_port = mn_json.get('platformHTTPPort', 0)
+        self.platform_p2p_port = platform_port('platform_p2p', 'platformP2PPort')
+        self.platform_http_port = platform_port('platform_https', 'platformHTTPPort')
 
     def copy_from_protx_json(self, protx_json: Dict):
         state = protx_json.get('state')

@@ -1,3 +1,7 @@
+## [0.9.43] - 2026-12-07
+**Fixed**
+- Fixed an issue with masternode address and Platform port detection on Dash Core 24 that caused false “ip/port mismatch” warnings in the masternode details panel.
+
 ## [0.9.42] - 2026-09-05
 **New**
 - Added all remaining masternode configuration fields to the list of available columns on the "Masternode (config)" tab.
