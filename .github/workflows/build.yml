@@ -48,10 +48,10 @@ jobs:
             arch: x64
             artifact_name: DashMasternodeTool-mac-intel
             runs_on: macos-15-intel
-          - os: macos-14
+          - os: macos-15
             arch: arm64
             artifact_name: DashMasternodeTool-mac-silicon
-            runs_on: macos-14
+            runs_on: macos-15
 
     steps:
       - name: Check if platform should be built
@@ -61,8 +61,8 @@ jobs:
           SHOULD_BUILD=false
           if [[ "${{ matrix.os }}" == "windows-latest" && "${{ github.event.inputs.build_windows }}" == "true" ]]; then SHOULD_BUILD=true; fi
           if [[ "${{ matrix.os }}" == "ubuntu-22.04" && "${{ github.event.inputs.build_linux }}" == "true" ]]; then SHOULD_BUILD=true; fi
-          if [[ "${{ matrix.os }}" == "macos-15" && "${{ github.event.inputs.build_macos_intel }}" == "true" ]]; then SHOULD_BUILD=true; fi
-          if [[ "${{ matrix.os }}" == "macos-14" && "${{ github.event.inputs.build_macos_silicon }}" == "true" ]]; then SHOULD_BUILD=true; fi
+          if [[ "${{ matrix.runs_on }}" == "macos-15-intel" && "${{ github.event.inputs.build_macos_intel }}" == "true" ]]; then SHOULD_BUILD=true; fi
+          if [[ "${{ matrix.runs_on }}" == "macos-15" && "${{ github.event.inputs.build_macos_silicon }}" == "true" ]]; then SHOULD_BUILD=true; fi
           echo "should_build=$SHOULD_BUILD" >> $GITHUB_OUTPUT
 
       - name: Checkout code
