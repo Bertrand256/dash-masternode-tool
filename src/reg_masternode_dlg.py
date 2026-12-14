@@ -1399,7 +1399,7 @@ class RegMasternodeDlg(QDialog, QDetectThemeChange, ui_reg_masternode_dlg.Ui_Reg
 
         except Exception as e:
             res = self.query_dlg('Cannot verify the collateral transaction due to the following error: ' + str(e) +
-                                 '\n\nDo you rally want to continue?',
+                                 '\n\nDo you really want to continue?',
                                  buttons=QMessageBox.Yes | QMessageBox.Cancel,
                                  default_button=QMessageBox.Cancel, icon=QMessageBox.Warning)
             if res == QMessageBox.Cancel:
