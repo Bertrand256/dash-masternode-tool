@@ -324,7 +324,7 @@ def json_to_tx(tx_json):
     t = btc.from_json(tx_json)
     dip2_type = tx_json.get("type", 0)
 
-    if t.version == 3 and dip2_type != 0:
+    if t.version >= 3 and dip2_type != 0:
         # It's a DIP2 special TX with payload
 
         if "extraPayloadSize" not in tx_json or "extraPayload" not in tx_json:
@@ -335,9 +335,11 @@ def json_to_tx(tx_json):
                 "extra_data_len (%d) does not match calculated length (%d)"
                 % (tx_json["extraPayloadSize"], len(tx_json["extraPayload"]) * 2)
             )
-        t.extra_data = dash_utils.num_to_varint(tx_json["extraPayloadSize"]) + bytes.fromhex(
-            tx_json["extraPayload"]
-        )
+        payload = bytes.fromhex(tx_json["extraPayload"])
+        if dip2_type == 9 and len(payload) == 145 and payload[0] >= 2:
+            # AssetUnlock v2+ excludes quorum data from its stable txid.
+            payload = payload[:-132] + bytes(132)
+        t.extra_data = dash_utils.num_to_varint(len(payload)) + payload
 
     # Trezor firmware doesn't understand the split of version and type, so let's mimic the
     # old serialization format
