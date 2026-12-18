@@ -1,10 +1,10 @@
 {
-  "appCurrentVersion": "0.9.43",
+  "appCurrentVersion": "0.9.44",
   "exeDownloads": {
-    "mac": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.43/DashMasternodeTool_0.9.43.mac-x64.dmg",
-    "mac-arm64": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.43/DashMasternodeTool_0.9.43.mac-arm64.dmg",
-    "win64": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.43/DashMasternodeTool_0.9.43.win64.zip",
-    "linux": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.43/DashMasternodeTool_0.9.43.linux.tar.gz"
+    "mac": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.44/DashMasternodeTool_0.9.44.mac-x64.dmg",
+    "mac-arm64": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.44/DashMasternodeTool_0.9.44.mac-arm64.dmg",
+    "win64": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.44/DashMasternodeTool_0.9.44.win64.zip",
+    "linux": "https://github.com/Bertrand256/dash-masternode-tool/releases/download/v0.9.44/DashMasternodeTool_0.9.44.linux.tar.gz"
   },
   "defaultDashdProtocol": {
     "mainnet": 70242,
