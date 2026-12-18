@@ -1,7 +1,7 @@
 ## Fixed
-- Fixed an issue with masternode address and Platform port detection on Dash Core 24 that caused false “ip/port mismatch” warnings in the masternode details panel.
+- Fix “Encountered invalid prev_hash” when spending Dash Platform UTXOs with Trezor.
 
-## App blocked from opening on macOS or Windows
+## Workaround if the app is blocked from opening on macOS or Windows
 The release binaries are not signed with trusted code-signing certificates, so macOS Gatekeeper or Microsoft Defender SmartScreen may prevent the application from opening. Only proceed if you downloaded the application from the project's official release page and trust the file.
 
 - **macOS**: If macOS reports that the developer cannot be verified or Apple cannot check the app for malicious software, first try opening the app, then go to **System Settings > Privacy & Security**, scroll down to **Security**, and click **Open Anyway**. Authenticate if prompted, then confirm by clicking **Open**. See [Apple's instructions](https://support.apple.com/en-gb/102445). A message that the app is damaged or will damage your computer should not be assumed to be caused solely by a missing signature; download a fresh copy from the official release page and report the issue if it persists.
